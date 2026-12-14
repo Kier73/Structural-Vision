@@ -106,7 +106,7 @@ The predictor estimates a unit's latent representation from its relational neigh
 Python 3.11 or newer is required.
 
 ```bash
-git clone https://github.com/VL-utility/Structural-Vision.git
+git clone https://github.com/Kier73/Structural-Vision.git
 cd Structural-Vision
 python -m pip install -e .
 ```
@@ -448,6 +448,6 @@ The implementation should evolve through small, reviewable steps:
 
 
 
-**Version:** 0.0.15 · **Research program:** structural perception through predictive observation
+**Version:** 0.0.19 · **Research program:** structural perception through predictive observation
 
 This project investigates perception as an internal observer that continuously builds, predicts, and refines structure from information.

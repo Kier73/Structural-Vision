@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -112,16 +113,18 @@ def test_journal_fsync_failure_rolls_back_only_the_uncommitted_suffix(
     stable = memory.put("stable", {"value": 1}, expected_revision=0)
     durable_prefix = memory.journal_path.read_bytes()
 
+    journal_stat = memory.journal_path.stat()
     original_fsync = memory_module.os.fsync
-    fsync_calls = 0
+    journal_fsync_calls = 0
 
     def fail_journal_fsync(file_descriptor):
-        nonlocal fsync_calls
-        fsync_calls += 1
-        # The object atomic write performs a file fsync and a directory fsync;
-        # the third call is the journal record's durability boundary.
-        if fsync_calls == 3:
-            raise OSError("simulated journal fsync failure")
+        nonlocal journal_fsync_calls
+        if os.path.samestat(os.fstat(file_descriptor), journal_stat):
+            journal_fsync_calls += 1
+            # Fail the journal append's durability fsync while allowing the
+            # rollback truncation's fsync to complete on both POSIX and Windows.
+            if journal_fsync_calls == 1:
+                raise OSError("simulated journal fsync failure")
         return original_fsync(file_descriptor)
 
     with monkeypatch.context() as scoped:
@@ -131,7 +134,7 @@ def test_journal_fsync_failure_rolls_back_only_the_uncommitted_suffix(
 
     # The append path must restore the exact previous journal prefix and sync
     # that rollback before returning the failed write to its caller.
-    assert fsync_calls == 4
+    assert journal_fsync_calls == 2
     assert memory.journal_path.read_bytes() == durable_prefix
 
     recovered = PersistentStructuralMemory(root)
