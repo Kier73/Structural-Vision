@@ -15,7 +15,7 @@ dependencies = []
 image = ["Pillow>=10.0"]
 agents = ["mcp>=2.0,<3"]
 security = ["cryptography>=42.0"]
-dev = ["pytest>=8.0", "coverage[toml]>=7.4", "cryptography>=42.0", "vl-structural-evidence @ git+https://github.com/Kier73/In-Formation-Space.git@d0f79294e33085315c95fc6e5c0929c85f2ec3cf#subdirectory=experiments/bsd-structural-transfer"]
+dev = ["pytest>=8.0", "coverage[toml]>=7.4", "cryptography>=42.0", "vl-structural-evidence @ git+https://github.com/Kier73/In-Formation-Space.git@7286dfac16316873ffdb42e0b3d8c71433158cc9#subdirectory=experiments/bsd-structural-transfer"]
 
 [project.scripts]
 structural-vision = "structural_vision.cli:main"
