@@ -99,7 +99,7 @@ def _normalize_matrix(
     *,
     ncols: int | None = None,
     name: str = "matrix",
-    max_rows: int = MAX_AFFINE_OBSERVATIONS,
+    max_rows: int | None = None,
 ) -> Matrix:
     if isinstance(raw, (str, bytes)):
         raise ValueError(f"{name} must be a sequence of rows")
@@ -108,7 +108,7 @@ def _normalize_matrix(
         if isinstance(row, (str, bytes)):
             raise ValueError(f"{name} rows must be sequences of scalars")
         rows.append(tuple(field.coerce(value) for value in row))
-    if len(rows) > max_rows:
+    if max_rows is not None and len(rows) > max_rows:
         raise ValueError(f"{name} exceeds the {max_rows}-row limit")
     if rows:
         width = len(rows[0])
@@ -400,11 +400,9 @@ class AffineObservableQuotient:
             field = self.field
             if not _is_prime(self.prime):
                 return False
-            if not 1 <= self.state_dimension <= MAX_AFFINE_DIMENSION:
+            if self.state_dimension < 1:
                 return False
-            if not 1 <= len(self.observation_matrix) <= MAX_AFFINE_OBSERVATIONS:
-                return False
-            if len(self.actions) > MAX_AFFINE_ACTIONS:
+            if len(self.observation_matrix) < 1:
                 return False
             if len(set(self.action_names)) != len(self.actions):
                 return False
@@ -576,25 +574,17 @@ def affine_observable_quotient(
     if isinstance(actions, (str, bytes)):
         raise ValueError("actions must be a sequence of AffineAction values")
     action_tuple = tuple(actions)
-    if len(action_tuple) > MAX_AFFINE_ACTIONS:
-        raise ValueError(f"action count exceeds {MAX_AFFINE_ACTIONS}")
     if any(not isinstance(action, AffineAction) for action in action_tuple):
         raise TypeError("every action must be an AffineAction")
     if len(set(action.name for action in action_tuple)) != len(action_tuple):
         raise ValueError("action names must be unique")
 
     raw_observation = tuple(tuple(row) for row in observation)
-    if not 1 <= len(raw_observation) <= MAX_AFFINE_OBSERVATIONS:
-        raise ValueError(
-            f"observation count must be within 1..{MAX_AFFINE_OBSERVATIONS}"
-        )
     if not raw_observation:
         raise ValueError("at least one observation row is required")
     state_dimension = len(raw_observation[0])
-    if not 1 <= state_dimension <= MAX_AFFINE_DIMENSION:
-        raise ValueError(
-            f"state dimension must be within 1..{MAX_AFFINE_DIMENSION}"
-        )
+    if state_dimension < 1:
+        raise ValueError("state dimension must be >= 1")
     normalized_observation = _normalize_matrix(
         raw_observation,
         field,
@@ -608,7 +598,6 @@ def affine_observable_quotient(
             field,
             ncols=state_dimension,
             name=f"action {action.name} matrix",
-            max_rows=MAX_AFFINE_DIMENSION,
         )
         if len(matrix) != state_dimension:
             raise ValueError(f"action {action.name} matrix must be square")
