@@ -1,0 +1,190 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "package_version": "0.0.19",
+    "platforms": [
+      "windows",
+      "linux",
+      "darwin"
+    ],
+    "python": ">=3.11.0"
+  },
+  "dependencies": [
+    {
+      "identity": "structural-vision.shared-structural-memory",
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
+  "executable_artifacts": [
+    {
+      "entrypoint": "structural_vision.shared_memory.capability_export:run_multimodal_active_observer",
+      "id": "active_observer_entrypoint",
+      "kind": "python_callable",
+      "path": "src/structural_vision/shared_memory/capability_export.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "0876d52ee631a26288afc79fffe5d3fbfdabf87a67e161949a6ceabe81ffabe8"
+    },
+    {
+      "entrypoint": "structural_vision.shared_memory.adapters",
+      "id": "multimodal_adapters",
+      "kind": "python_module",
+      "path": "src/structural_vision/shared_memory/adapters.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "d5a7d2008c01abc42f0c5222492ef7cd4bc47a56341f1d75f9ea8c5943052dce"
+    }
+  ],
+  "identity": "structural-vision.multimodal-active-observer",
+  "input_contract": {
+    "properties": {
+      "budget": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "data": {
+        "type": "any"
+      },
+      "discard_ephemeral": {
+        "type": "boolean"
+      },
+      "modality": {
+        "enum": [
+          "document",
+          "spreadsheet",
+          "image",
+          "video",
+          "byte_stream"
+        ],
+        "type": "string"
+      },
+      "revision": {
+        "type": "string"
+      },
+      "source_uri": {
+        "min_length": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "source_uri",
+      "modality",
+      "data"
+    ],
+    "type": "object"
+  },
+  "intention": {
+    "domain": "multimodal-active-observation",
+    "goal": "Perform coarse-to-fine active observation over a lazy multi-modal source using expected-information-gain attention targeting, residual verification, and durable abstraction distillation.",
+    "operations": [
+      "coarse_observe",
+      "select_next_observations",
+      "refine_region",
+      "discard_ephemeral_observations"
+    ],
+    "tags": [
+      "active-observation",
+      "expected-information-gain",
+      "multimodal",
+      "predictive-residuals"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "Output carries a valid lowercase 64-hex SHA-256 canonical state digest.",
+      "field": "state_digest",
+      "id": "observer_state_digest_sha256",
+      "op": "sha256_hex"
+    },
+    {
+      "description": "Acquired bytes do not exceed total source bytes.",
+      "field": "oracle_telemetry.total_bytes_acquired",
+      "id": "partial_acquisition_ratio_bounded",
+      "op": "field_le_field",
+      "other_field": "oracle_telemetry.total_source_bytes"
+    },
+    "Attention planner strictly ranks unexamined, coarse, and conflicted regions by expected information gain.",
+    "Reusable abstractions remain queryable after ephemeral raw payloads are discarded."
+  ],
+  "output_contract": {
+    "properties": {
+      "abstractions": {
+        "type": "object"
+      },
+      "active_step": {
+        "type": "object"
+      },
+      "coarse": {
+        "type": "object"
+      },
+      "disposal": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "modality": {
+        "type": "string"
+      },
+      "oracle_telemetry": {
+        "type": "object"
+      },
+      "schema": {
+        "type": "string"
+      },
+      "source_uri": {
+        "type": "string"
+      },
+      "state_digest": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema",
+      "source_uri",
+      "modality",
+      "coarse",
+      "active_step",
+      "disposal",
+      "oracle_telemetry",
+      "abstractions",
+      "state_digest"
+    ],
+    "type": "object"
+  },
+  "provenance": {
+    "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "ab05316fdef96e533f32228cf54cbfd4e6cb676f91107a15c0d2362b36e0febd",
+    "milestone": "Milestone 3 & Advancement 4: Multi-Modal Active Observation",
+    "publisher": "Structural-Vision-main",
+    "source_repository": "Structural-Vision-main"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_memory_bytes": 67108864,
+    "max_wall_seconds": 15.0,
+    "network_policy": "none",
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Structural-Vision-main",
+  "source_revision": "1be9afc",
+  "verification_evidence": {
+    "external_dependencies_required": 0,
+    "failed_count": 0,
+    "passed": true,
+    "properties_verified": [
+      "coarse_to_fine_selective_acquisition",
+      "eig_attention_ranking",
+      "residual_driven_uncertainty_drop",
+      "post_disposal_abstraction_prediction"
+    ],
+    "status": "verified",
+    "test_suite": "tests/test_shared_structural_memory.py"
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,3 @@
+capabilities/** text eol=lf
+src/structural_vision/shared_memory/** text eol=lf
+tests/test_shared_structural_memory.py text eol=lf

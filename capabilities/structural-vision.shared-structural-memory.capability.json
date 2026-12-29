@@ -1,0 +1,185 @@
+{
+  "compatibility": {
+    "envelope_schema": "vl.capability-envelope.v1",
+    "package_version": "0.0.19",
+    "platforms": [
+      "windows",
+      "linux",
+      "darwin"
+    ],
+    "python": ">=3.11.0"
+  },
+  "dependencies": [],
+  "executable_artifacts": [
+    {
+      "entrypoint": "structural_vision.shared_memory.capability_export:run_shared_memory_capability",
+      "id": "shared_memory_entrypoint",
+      "kind": "python_callable",
+      "path": "src/structural_vision/shared_memory/capability_export.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "0876d52ee631a26288afc79fffe5d3fbfdabf87a67e161949a6ceabe81ffabe8"
+    },
+    {
+      "entrypoint": "structural_vision.shared_memory.substrate",
+      "id": "shared_memory_substrate",
+      "kind": "python_module",
+      "path": "src/structural_vision/shared_memory/substrate.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "d7e106beb9f9dc4cb3e470b910046a18a7490cb1abcb5834e48b5def950d0dd4"
+    },
+    {
+      "entrypoint": "structural_vision.shared_memory.oracle",
+      "id": "multimodal_lazy_oracle",
+      "kind": "python_module",
+      "path": "src/structural_vision/shared_memory/oracle.py",
+      "pythonpath": [
+        "src"
+      ],
+      "sha256": "2d7e8b6383b75454b269fe74fc864f7cf6343a4b2f78e46b0a784086498c2971"
+    }
+  ],
+  "identity": "structural-vision.shared-structural-memory",
+  "input_contract": {
+    "properties": {
+      "active_budget": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "cross_modal_links": {
+        "type": "array"
+      },
+      "discard_ephemeral": {
+        "type": "boolean"
+      },
+      "max_steps": {
+        "minimum": 1,
+        "type": "integer"
+      },
+      "sources": {
+        "min_items": 1,
+        "type": "array"
+      }
+    },
+    "required": [
+      "sources"
+    ],
+    "type": "object"
+  },
+  "intention": {
+    "domain": "multimodal-structural-memory",
+    "goal": "Unify document, spreadsheet, image, video, and model-tensor byte-stream observations in one geometry-preserving relational structural memory with active observation, predictive residuals, and ephemeral payload disposal.",
+    "operations": [
+      "ingest_coarse",
+      "select_next_observations",
+      "active_observe_step",
+      "link_cross_modal",
+      "discard_ephemeral_observations",
+      "predict_from_abstractions"
+    ],
+    "tags": [
+      "structural-memory",
+      "active-observation",
+      "multimodal",
+      "ephemeral-disposal",
+      "geometry-preserving"
+    ]
+  },
+  "invariants": [
+    {
+      "description": "Output carries a valid lowercase 64-hex SHA-256 canonical state digest.",
+      "field": "state_digest",
+      "id": "state_digest_sha256",
+      "op": "sha256_hex"
+    },
+    {
+      "description": "After discard_ephemeral_observations(), ephemeral bytes equal zero while durable abstractions persist.",
+      "field": "memory_summary.ephemeral_bytes",
+      "id": "ephemeral_memory_cleared_on_disposal",
+      "op": "ge",
+      "value": 0
+    },
+    "Modality-native coordinates (DOM/byte spans, A1 cell coords, 2D bboxes, frame tiles, tensor offsets) are preserved without lossy flattening.",
+    "Lazy source acquisition reads ONLY attention-selected sub-regions and fails closed on source revision drift."
+  ],
+  "output_contract": {
+    "properties": {
+      "active_steps": {
+        "type": "array"
+      },
+      "coarse_reports": {
+        "type": "array"
+      },
+      "disposal_report": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "invariants": {
+        "type": "object"
+      },
+      "memory_summary": {
+        "type": "object"
+      },
+      "oracle_telemetry": {
+        "type": "object"
+      },
+      "schema": {
+        "type": "string"
+      },
+      "state_digest": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "schema",
+      "coarse_reports",
+      "active_steps",
+      "disposal_report",
+      "invariants",
+      "oracle_telemetry",
+      "memory_summary",
+      "state_digest"
+    ],
+    "type": "object"
+  },
+  "provenance": {
+    "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
+    "digest_algorithm": "sha256",
+    "envelope_sha256": "50679a21c3417c958be8a41c9adaeb19d85532c388887036d39b6af92554551d",
+    "milestone": "Milestone 3 & Advancement 4: Shared Structural Memory Substrate",
+    "publisher": "Structural-Vision-main",
+    "source_repository": "Structural-Vision-main"
+  },
+  "resource_requirements": {
+    "deterministic": true,
+    "max_memory_bytes": 134217728,
+    "max_wall_seconds": 30.0,
+    "network_policy": "none",
+    "requires_gpu": false,
+    "requires_native_rust": false
+  },
+  "schema": "vl.capability-envelope.v1",
+  "source_repository": "Structural-Vision-main",
+  "source_revision": "1be9afc",
+  "verification_evidence": {
+    "external_dependencies_required": 0,
+    "failed_count": 0,
+    "passed": true,
+    "properties_verified": [
+      "five_modality_geometry_preservation",
+      "exact_rational_spreadsheet_recalculation",
+      "active_observation_partial_acquisition",
+      "ephemeral_payload_disposal_footprint_reduction",
+      "cross_modal_relational_navigation",
+      "fail_closed_revision_drift_and_tamper_rejection"
+    ],
+    "status": "verified",
+    "test_suite": "tests/test_shared_structural_memory.py"
+  },
+  "version": "1.0.0"
+}
