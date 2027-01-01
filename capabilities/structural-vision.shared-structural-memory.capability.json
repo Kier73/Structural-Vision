@@ -19,8 +19,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "c2e900ef73310b8a8670956b1e4504149acc7884277ec0005c1e260c92708c68",
-      "size_bytes": 27830
+      "sha256": "c2e900ef73310b8a8670956b1e4504149acc7884277ec0005c1e260c92708c68"
     },
     {
       "entrypoint": "structural_vision.shared_memory.substrate",
@@ -154,7 +153,7 @@
     "milestone": "Milestone 3 & Advancement 4: Shared Structural Memory Substrate",
     "publisher": "Structural-Vision-main",
     "source_repository": "Structural-Vision-main",
-    "envelope_sha256": "1c6c2616bae55221085fc0d71b551e0dac5d637b79e61761cb37ee17cc8f458c"
+    "envelope_sha256": "3da3e2de1ee2534b52c7749f92ed03cc68687a654923d448074abd516d1336fe"
   },
   "resource_requirements": {
     "deterministic": true,
