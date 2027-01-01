@@ -150,15 +150,15 @@
   "provenance": {
     "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "50679a21c3417c958be8a41c9adaeb19d85532c388887036d39b6af92554551d",
     "milestone": "Milestone 3 & Advancement 4: Shared Structural Memory Substrate",
     "publisher": "Structural-Vision-main",
-    "source_repository": "Structural-Vision-main"
+    "source_repository": "Structural-Vision-main",
+    "envelope_sha256": "45185038df502dce92988b1887fa0649914515c5d4c0130f49afaaf9d762d653"
   },
   "resource_requirements": {
     "deterministic": true,
     "max_memory_bytes": 134217728,
-    "max_wall_seconds": 30.0,
+    "max_wall_seconds": 30,
     "network_policy": "none",
     "requires_gpu": false,
     "requires_native_rust": false
