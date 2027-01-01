@@ -157,10 +157,10 @@
   "provenance": {
     "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
     "digest_algorithm": "sha256",
+    "envelope_sha256": "bb6e46a360dda142f74a3041931289fed20987a9f2905d2bb364f8a9b45b527f",
     "milestone": "Milestone 3 & Advancement 4: Multi-Modal Active Observation",
     "publisher": "Structural-Vision-main",
-    "source_repository": "Structural-Vision-main",
-    "envelope_sha256": "bb6e46a360dda142f74a3041931289fed20987a9f2905d2bb364f8a9b45b527f"
+    "source_repository": "Structural-Vision-main"
   },
   "resource_requirements": {
     "deterministic": true,
