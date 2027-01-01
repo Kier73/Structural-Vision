@@ -160,7 +160,7 @@
     "milestone": "Milestone 3 & Advancement 4: Multi-Modal Active Observation",
     "publisher": "Structural-Vision-main",
     "source_repository": "Structural-Vision-main",
-    "envelope_sha256": "82694f4d269a03ac68ced98d554a9444c7624138b3ca136a1784a16da4699a5a"
+    "envelope_sha256": "f4c1eb87a94652f1cd5138b07a3cb26cbd55e1e87ab63fb07a5da7cc59198c3f"
   },
   "resource_requirements": {
     "deterministic": true,
