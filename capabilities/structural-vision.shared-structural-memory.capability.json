@@ -19,7 +19,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "0876d52ee631a26288afc79fffe5d3fbfdabf87a67e161949a6ceabe81ffabe8"
+      "sha256": "c2e900ef73310b8a8670956b1e4504149acc7884277ec0005c1e260c92708c68"
     },
     {
       "entrypoint": "structural_vision.shared_memory.substrate",
@@ -150,7 +150,7 @@
   "provenance": {
     "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "50679a21c3417c958be8a41c9adaeb19d85532c388887036d39b6af92554551d",
+    "envelope_sha256": "3da3e2de1ee2534b52c7749f92ed03cc68687a654923d448074abd516d1336fe",
     "milestone": "Milestone 3 & Advancement 4: Shared Structural Memory Substrate",
     "publisher": "Structural-Vision-main",
     "source_repository": "Structural-Vision-main"
@@ -158,7 +158,7 @@
   "resource_requirements": {
     "deterministic": true,
     "max_memory_bytes": 134217728,
-    "max_wall_seconds": 30.0,
+    "max_wall_seconds": 30,
     "network_policy": "none",
     "requires_gpu": false,
     "requires_native_rust": false

@@ -24,7 +24,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "0876d52ee631a26288afc79fffe5d3fbfdabf87a67e161949a6ceabe81ffabe8"
+      "sha256": "c2e900ef73310b8a8670956b1e4504149acc7884277ec0005c1e260c92708c68"
     },
     {
       "entrypoint": "structural_vision.shared_memory.adapters",
@@ -157,7 +157,7 @@
   "provenance": {
     "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "ab05316fdef96e533f32228cf54cbfd4e6cb676f91107a15c0d2362b36e0febd",
+    "envelope_sha256": "bb6e46a360dda142f74a3041931289fed20987a9f2905d2bb364f8a9b45b527f",
     "milestone": "Milestone 3 & Advancement 4: Multi-Modal Active Observation",
     "publisher": "Structural-Vision-main",
     "source_repository": "Structural-Vision-main"
@@ -165,7 +165,7 @@
   "resource_requirements": {
     "deterministic": true,
     "max_memory_bytes": 67108864,
-    "max_wall_seconds": 15.0,
+    "max_wall_seconds": 15,
     "network_policy": "none",
     "requires_gpu": false,
     "requires_native_rust": false
