@@ -153,7 +153,7 @@
     "milestone": "Milestone 3 & Advancement 4: Shared Structural Memory Substrate",
     "publisher": "Structural-Vision-main",
     "source_repository": "Structural-Vision-main",
-    "envelope_sha256": "45185038df502dce92988b1887fa0649914515c5d4c0130f49afaaf9d762d653"
+    "envelope_sha256": "a74f1b7435e9b63e1a745fda2a3e440ebccb2d2d78c4c3c040ee952408e26a5c"
   },
   "resource_requirements": {
     "deterministic": true,
