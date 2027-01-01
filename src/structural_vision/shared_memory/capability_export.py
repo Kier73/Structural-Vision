@@ -459,7 +459,7 @@ def build_shared_memory_envelopes(
             },
             "resource_requirements": {
                 "max_memory_bytes": 134_217_728,
-                "max_wall_seconds": 30.0,
+                "max_wall_seconds": 30,
                 "network_policy": "none",
                 "requires_native_rust": False,
                 "requires_gpu": False,
@@ -606,7 +606,7 @@ def build_shared_memory_envelopes(
             },
             "resource_requirements": {
                 "max_memory_bytes": 67_108_864,
-                "max_wall_seconds": 15.0,
+                "max_wall_seconds": 15,
                 "network_policy": "none",
                 "requires_native_rust": False,
                 "requires_gpu": False,
