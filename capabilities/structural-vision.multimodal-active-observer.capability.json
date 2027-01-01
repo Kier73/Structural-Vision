@@ -24,8 +24,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "c2e900ef73310b8a8670956b1e4504149acc7884277ec0005c1e260c92708c68",
-      "size_bytes": 27830
+      "sha256": "c2e900ef73310b8a8670956b1e4504149acc7884277ec0005c1e260c92708c68"
     },
     {
       "entrypoint": "structural_vision.shared_memory.adapters",
@@ -161,7 +160,7 @@
     "milestone": "Milestone 3 & Advancement 4: Multi-Modal Active Observation",
     "publisher": "Structural-Vision-main",
     "source_repository": "Structural-Vision-main",
-    "envelope_sha256": "f706f26383ff6a26dc32bef9b87818c232d4b116fb181ee79d678dee027aa8ab"
+    "envelope_sha256": "bb6e46a360dda142f74a3041931289fed20987a9f2905d2bb364f8a9b45b527f"
   },
   "resource_requirements": {
     "deterministic": true,
