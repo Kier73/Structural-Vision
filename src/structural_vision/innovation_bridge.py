@@ -7,9 +7,28 @@ for candidates that increase the current finite row-space rank.
 from __future__ import annotations
 
 import math
-from typing import Mapping, Sequence
+import os
+import sys
+from collections.abc import Mapping, Sequence
+from pathlib import Path
 
-from structural_evidence import analyze_filtration
+try:
+    from structural_evidence import analyze_filtration
+except ModuleNotFoundError:
+    _env_dir = os.environ.get("STRUCTURAL_EVIDENCE_DIR")
+    _candidates = [Path(_env_dir)] if _env_dir else []
+    _ws_root = Path(__file__).resolve().parents[3]
+    _candidates.extend(
+        (
+            _ws_root / "In-Formation-Space-main" / "experiments" / "bsd-structural-transfer",
+            _ws_root / "In-Formation-Space" / "experiments" / "bsd-structural-transfer",
+        )
+    )
+    for _cand in _candidates:
+        if (_cand / "structural_evidence.py").is_file() and str(_cand) not in sys.path:
+            sys.path.insert(0, str(_cand))
+            break
+    from structural_evidence import analyze_filtration
 
 
 def evaluate_innovation_candidates(

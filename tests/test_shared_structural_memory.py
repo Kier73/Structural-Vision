@@ -810,3 +810,39 @@ def test_attention_planner_controls_residuals_selective_disposal_and_guards() ->
     with pytest.raises(SharedMemoryError):
         oracle.read_region("doc://p.md", {"byte_start": 0, "byte_end": 9999999})
 
+
+def test_filevisor_range_bus_bridge_ingests_verified_document_and_disposes_ephemeral() -> None:
+    """Verify live loopback `filevisor.range-bus-session` -> `structural-vision.shared-structural-memory` bridge."""
+    import sys
+
+    fv_src = Path(__file__).resolve().parents[2] / "FileVisor-main" / "src"
+    if not (fv_src / "filevisor" / "range_bus.py").is_file():
+        pytest.skip("Sibling FileVisor-main checkout not present")
+    if str(fv_src) not in sys.path:
+        sys.path.insert(0, str(fv_src))
+
+    from filevisor.range_bus import LoopbackRangeBusServer
+
+    doc_bytes = _sample_markdown().encode("utf-8")
+    with LoopbackRangeBusServer() as bus:
+        meta = bus.register_resource("sv-live-doc", doc_bytes, content_type="text/markdown")
+        res = run_shared_memory_capability(
+            {
+                "active_budget": 1,
+                "discard_ephemeral": True,
+                "max_steps": 1,
+                "sources": [
+                    {
+                        "modality": "document",
+                        "range_bus_url": bus.base_url,
+                        "resource_id": "sv-live-doc",
+                        "source_uri": f"filevisor://{meta.resource_id}",
+                    }
+                ],
+            }
+        )
+    assert res["coarse_reports"][0]["registered_revision"] == meta.revision_id
+    assert len(res["coarse_reports"][0]["range_bus_receipt_digest"]) == 64
+    assert res["memory_summary"]["ephemeral_bytes"] == 0
+    assert len(res["state_digest"]) == 64
+

@@ -9,7 +9,13 @@
     ],
     "python": ">=3.11.0"
   },
-  "dependencies": [],
+  "dependencies": [
+    {
+      "identity": "filevisor.range-bus-session",
+      "optional": true,
+      "version_constraint": ">=1.0.0,<2.0.0"
+    }
+  ],
   "executable_artifacts": [
     {
       "entrypoint": "structural_vision.shared_memory.capability_export:run_shared_memory_capability",
@@ -19,7 +25,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "6e2cc64b189da9c9584ec1ea7d65c4b38226833b4abc18c6f2ca48886141ef9e"
+      "sha256": "5fa49769dab66d447f857f063251dfa0e9f86bf3db1132444d4d742dbef279fb"
     },
     {
       "entrypoint": "structural_vision.shared_memory.substrate",
@@ -188,7 +194,7 @@
     "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
     "created_at": "2026-12-23T16:11:48Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "c80d42dd3b0b4e3db19b367d7b72ec5b4e8733ab23325ccb5ac53be22cac3476",
+    "envelope_sha256": "d4db4b9c80cc6671b3b674c7d83f2b49f05ae9ca741fbf469b474c15c165f9ae",
     "milestone": "Milestone 3 & Advancement 4: Shared Structural Memory Substrate",
     "producer": "Structural-Vision",
     "publisher": "Structural-Vision-main",

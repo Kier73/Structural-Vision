@@ -13,10 +13,13 @@ Strictly conforms to the ecosystem `vl.capability-envelope.v1` interop contract:
 
 from __future__ import annotations
 
+import base64
 import copy
 import hashlib
 import json
+import os
 import re
+import sys
 from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
@@ -211,13 +214,45 @@ def _seal_envelope(envelope: dict[str, Any]) -> dict[str, Any]:
 # ------------------------------------------------------------------
 
 
+def _load_filevisor_range_bus() -> tuple[Any, Any]:
+    """Resolve sibling `filevisor.range_bus` for revision-pinned range acquisition."""
+    try:
+        from filevisor.range_bus import (
+            LoopbackRangeBusClient,
+            execute_range_session_capability,
+        )
+
+        return LoopbackRangeBusClient, execute_range_session_capability
+    except ModuleNotFoundError:
+        env_src = os.environ.get("FILEVISOR_SRC_DIR")
+        ws_root = Path(__file__).resolve().parents[4]
+        for cand in (
+            Path(env_src) if env_src else None,
+            ws_root / "FileVisor-main" / "src",
+            ws_root / "FileVisor" / "src",
+        ):
+            if cand is not None and (cand / "filevisor" / "range_bus.py").is_file():
+                s = str(cand)
+                if s not in sys.path:
+                    sys.path.insert(0, s)
+                break
+        from filevisor.range_bus import (
+            LoopbackRangeBusClient,
+            execute_range_session_capability,
+        )
+
+        return LoopbackRangeBusClient, execute_range_session_capability
+
+
 def run_shared_memory_capability(request: Mapping[str, Any]) -> dict[str, Any]:
     """Executable entrypoint for `structural-vision.shared-structural-memory`.
 
-    Ingests supplied multi-modal sources via a metered `MultiModalLazyOracle`,
-    executes the requested active-observation budget, optionally creates
-    cross-modal links, runs `discard_ephemeral_observations()`, and returns a
-    digest-sealed structural memory summary & invariant verification report.
+    Ingests supplied multi-modal sources via a metered `MultiModalLazyOracle`
+    (supporting inline payloads or live revision-pinned `filevisor.range-bus-session`
+    sources via `range_bus_url` + `resource_id`), executes the requested
+    active-observation budget, optionally creates cross-modal links, runs
+    `discard_ephemeral_observations()`, and returns a digest-sealed structural
+    memory summary & invariant verification report.
     """
     sources = request.get("sources")
     if not isinstance(sources, list) or not sources:
@@ -233,22 +268,51 @@ def run_shared_memory_capability(request: Mapping[str, Any]) -> dict[str, Any]:
     for src in sources:
         uri = str(src["source_uri"])
         modality = str(src["modality"])
-        data = src["data"]
-        if modality == "byte_stream" and isinstance(data, str):
-            data = bytes.fromhex(data)
-        elif modality == "byte_stream" and isinstance(data, Mapping) and "tensors" in data:
-            tensors = {
-                name: (str(spec["dtype"]), tuple(spec["shape"]), bytes.fromhex(str(spec["bytes_hex"])))
-                for name, spec in data["tensors"].items()
+        explicit_rev = src.get("revision")
+        range_bus_receipt_digest: str | None = None
+
+        if src.get("range_bus_url") is not None:
+            bus_url = str(src["range_bus_url"])
+            resource_id = str(src["resource_id"])
+            client_cls, exec_bus = _load_filevisor_range_bus()
+            client = client_cls(bus_url)
+            meta = client.head(resource_id)
+            req_ranges = src.get("ranges") or [{"start": 0, "length": meta.size}]
+            bus_payload: dict[str, Any] = {
+                "bus_url": bus_url,
+                "ranges": list(req_ranges),
+                "resource_id": resource_id,
             }
-            data = build_safetensors_bytes(tensors)
-        rev = oracle.register_source(uri, modality, data, revision=src.get("revision"))
-        coarse_reports.append(
-            {
-                **memory.ingest_coarse(oracle, uri),
-                "registered_revision": rev,
-            }
-        )
+            if explicit_rev is not None:
+                bus_payload["expected_revision"] = str(explicit_rev)
+            session = exec_bus(bus_payload)
+            if not session.get("receipt_verified"):
+                raise SharedMemoryError("FileVisor range-bus session receipt verification failed")
+            raw_bytes = b"".join(
+                base64.b64decode(str(sl["data_base64"]).encode("ascii"), validate=True)
+                for sl in session["slices"]
+            )
+            explicit_rev = str(session["revision_id"])
+            range_bus_receipt_digest = str(session["receipt_digest"])
+            data: Any = raw_bytes.decode("utf-8") if modality == "document" else raw_bytes
+        else:
+            data = src["data"]
+            if modality == "byte_stream" and isinstance(data, str):
+                data = bytes.fromhex(data)
+            elif modality == "byte_stream" and isinstance(data, Mapping) and "tensors" in data:
+                tensors = {
+                    name: (str(spec["dtype"]), tuple(spec["shape"]), bytes.fromhex(str(spec["bytes_hex"])))
+                    for name, spec in data["tensors"].items()
+                }
+                data = build_safetensors_bytes(tensors)
+        rev = oracle.register_source(uri, modality, data, revision=explicit_rev)
+        report_entry: dict[str, Any] = {
+            **memory.ingest_coarse(oracle, uri),
+            "registered_revision": rev,
+        }
+        if range_bus_receipt_digest is not None:
+            report_entry["range_bus_receipt_digest"] = range_bus_receipt_digest
+        coarse_reports.append(report_entry)
 
     for link in request.get("cross_modal_links", ()):
         memory.link_cross_modal(
@@ -449,7 +513,13 @@ def build_shared_memory_envelopes(
                 "Modality-native coordinates (DOM/byte spans, A1 cell coords, 2D bboxes, frame tiles, tensor offsets) are preserved without lossy flattening.",
                 "Lazy source acquisition reads ONLY attention-selected sub-regions and fails closed on source revision drift.",
             ],
-            "dependencies": [],
+            "dependencies": [
+                {
+                    "identity": "filevisor.range-bus-session",
+                    "optional": True,
+                    "version_constraint": ">=1.0.0,<2.0.0",
+                }
+            ],
             "executable_artifacts": [
                 {
                     "id": "shared_memory_entrypoint",

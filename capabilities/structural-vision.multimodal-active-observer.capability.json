@@ -24,7 +24,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "6e2cc64b189da9c9584ec1ea7d65c4b38226833b4abc18c6f2ca48886141ef9e"
+      "sha256": "5fa49769dab66d447f857f063251dfa0e9f86bf3db1132444d4d742dbef279fb"
     },
     {
       "entrypoint": "structural_vision.shared_memory.adapters",
@@ -200,7 +200,7 @@
     "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
     "created_at": "2026-12-23T16:11:48Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "6f487f96d6e364a2ddcbbd4004a1f3e848dfc6c263d0f88ade678c3ff3811ae6",
+    "envelope_sha256": "23d122bd6e9c2895e5ba377f692f9b42323bfa3b5bd8c9963d8d23d17ac67a6e",
     "milestone": "Milestone 3 & Advancement 4: Multi-Modal Active Observation",
     "producer": "Structural-Vision",
     "publisher": "Structural-Vision-main",
