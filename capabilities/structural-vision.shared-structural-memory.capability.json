@@ -19,7 +19,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "c2e900ef73310b8a8670956b1e4504149acc7884277ec0005c1e260c92708c68"
+      "sha256": "6e2cc64b189da9c9584ec1ea7d65c4b38226833b4abc18c6f2ca48886141ef9e"
     },
     {
       "entrypoint": "structural_vision.shared_memory.substrate",
@@ -44,6 +44,14 @@
   ],
   "identity": "structural-vision.shared-structural-memory",
   "input_contract": {
+    "field_types": {
+      "active_budget": "int",
+      "cross_modal_links": "list",
+      "discard_ephemeral": "bool",
+      "max_steps": "int",
+      "sources": "list"
+    },
+    "media_type": "application/json",
     "properties": {
       "active_budget": {
         "minimum": 0,
@@ -67,6 +75,11 @@
     "required": [
       "sources"
     ],
+    "required_fields": [
+      "sources"
+    ],
+    "required_invariants": [],
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "intention": {
@@ -106,6 +119,18 @@
     "Lazy source acquisition reads ONLY attention-selected sub-regions and fails closed on source revision drift."
   ],
   "output_contract": {
+    "field_types": {
+      "active_steps": "list",
+      "coarse_reports": "list",
+      "disposal_report": "any",
+      "invariants": "dict",
+      "memory_summary": "dict",
+      "oracle_telemetry": "dict",
+      "schema": "str",
+      "state_digest": "str"
+    },
+    "guaranteed_invariants": [],
+    "media_type": "application/json",
     "properties": {
       "active_steps": {
         "type": "array"
@@ -135,6 +160,16 @@
         "type": "string"
       }
     },
+    "provided_fields": [
+      "schema",
+      "coarse_reports",
+      "active_steps",
+      "disposal_report",
+      "invariants",
+      "oracle_telemetry",
+      "memory_summary",
+      "state_digest"
+    ],
     "required": [
       "schema",
       "coarse_reports",
@@ -145,13 +180,17 @@
       "memory_summary",
       "state_digest"
     ],
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "provenance": {
+    "author": "Kier73",
     "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
+    "created_at": "2026-12-23T16:11:48Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "3da3e2de1ee2534b52c7749f92ed03cc68687a654923d448074abd516d1336fe",
+    "envelope_sha256": "c80d42dd3b0b4e3db19b367d7b72ec5b4e8733ab23325ccb5ac53be22cac3476",
     "milestone": "Milestone 3 & Advancement 4: Shared Structural Memory Substrate",
+    "producer": "Structural-Vision",
     "publisher": "Structural-Vision-main",
     "source_repository": "Structural-Vision-main"
   },
@@ -178,7 +217,9 @@
       "cross_modal_relational_navigation",
       "fail_closed_revision_drift_and_tamper_rejection"
     ],
+    "protocol": "Multi-Modal Lazy Active Observation + Ephemeral Disposal + Drift Refusal",
     "status": "verified",
+    "suite": "tests/test_shared_structural_memory.py",
     "test_suite": "tests/test_shared_structural_memory.py"
   },
   "version": "1.0.0"

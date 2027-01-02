@@ -24,7 +24,7 @@
       "pythonpath": [
         "src"
       ],
-      "sha256": "c2e900ef73310b8a8670956b1e4504149acc7884277ec0005c1e260c92708c68"
+      "sha256": "6e2cc64b189da9c9584ec1ea7d65c4b38226833b4abc18c6f2ca48886141ef9e"
     },
     {
       "entrypoint": "structural_vision.shared_memory.adapters",
@@ -39,6 +39,15 @@
   ],
   "identity": "structural-vision.multimodal-active-observer",
   "input_contract": {
+    "field_types": {
+      "budget": "int",
+      "data": "any",
+      "discard_ephemeral": "bool",
+      "modality": "str",
+      "revision": "str",
+      "source_uri": "str"
+    },
+    "media_type": "application/json",
     "properties": {
       "budget": {
         "minimum": 0,
@@ -73,6 +82,13 @@
       "modality",
       "data"
     ],
+    "required_fields": [
+      "source_uri",
+      "modality",
+      "data"
+    ],
+    "required_invariants": [],
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "intention": {
@@ -109,6 +125,19 @@
     "Reusable abstractions remain queryable after ephemeral raw payloads are discarded."
   ],
   "output_contract": {
+    "field_types": {
+      "abstractions": "dict",
+      "active_step": "dict",
+      "coarse": "dict",
+      "disposal": "any",
+      "modality": "str",
+      "oracle_telemetry": "dict",
+      "schema": "str",
+      "source_uri": "str",
+      "state_digest": "str"
+    },
+    "guaranteed_invariants": [],
+    "media_type": "application/json",
     "properties": {
       "abstractions": {
         "type": "object"
@@ -141,6 +170,17 @@
         "type": "string"
       }
     },
+    "provided_fields": [
+      "schema",
+      "source_uri",
+      "modality",
+      "coarse",
+      "active_step",
+      "disposal",
+      "oracle_telemetry",
+      "abstractions",
+      "state_digest"
+    ],
     "required": [
       "schema",
       "source_uri",
@@ -152,13 +192,17 @@
       "abstractions",
       "state_digest"
     ],
+    "schema": "vl.contract.v1",
     "type": "object"
   },
   "provenance": {
+    "author": "Kier73",
     "canonical_json": "sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False",
+    "created_at": "2026-12-23T16:11:48Z",
     "digest_algorithm": "sha256",
-    "envelope_sha256": "bb6e46a360dda142f74a3041931289fed20987a9f2905d2bb364f8a9b45b527f",
+    "envelope_sha256": "6f487f96d6e364a2ddcbbd4004a1f3e848dfc6c263d0f88ade678c3ff3811ae6",
     "milestone": "Milestone 3 & Advancement 4: Multi-Modal Active Observation",
+    "producer": "Structural-Vision",
     "publisher": "Structural-Vision-main",
     "source_repository": "Structural-Vision-main"
   },
@@ -183,7 +227,9 @@
       "residual_driven_uncertainty_drop",
       "post_disposal_abstraction_prediction"
     ],
+    "protocol": "Multi-Modal Lazy Active Observation + Ephemeral Disposal + Drift Refusal",
     "status": "verified",
+    "suite": "tests/test_shared_structural_memory.py",
     "test_suite": "tests/test_shared_structural_memory.py"
   },
   "version": "1.0.0"

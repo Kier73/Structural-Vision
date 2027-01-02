@@ -365,8 +365,19 @@ def build_shared_memory_envelopes(
                 ],
             },
             "input_contract": {
+                "schema": "vl.contract.v1",
+                "media_type": "application/json",
                 "type": "object",
                 "required": ["sources"],
+                "required_fields": ["sources"],
+                "field_types": {
+                    "active_budget": "int",
+                    "cross_modal_links": "list",
+                    "discard_ephemeral": "bool",
+                    "max_steps": "int",
+                    "sources": "list",
+                },
+                "required_invariants": [],
                 "properties": {
                     "sources": {"type": "array", "min_items": 1},
                     "active_budget": {"type": "integer", "minimum": 0},
@@ -376,6 +387,8 @@ def build_shared_memory_envelopes(
                 },
             },
             "output_contract": {
+                "schema": "vl.contract.v1",
+                "media_type": "application/json",
                 "type": "object",
                 "required": [
                     "schema",
@@ -387,6 +400,27 @@ def build_shared_memory_envelopes(
                     "memory_summary",
                     "state_digest",
                 ],
+                "provided_fields": [
+                    "schema",
+                    "coarse_reports",
+                    "active_steps",
+                    "disposal_report",
+                    "invariants",
+                    "oracle_telemetry",
+                    "memory_summary",
+                    "state_digest",
+                ],
+                "field_types": {
+                    "active_steps": "list",
+                    "coarse_reports": "list",
+                    "disposal_report": "any",
+                    "invariants": "dict",
+                    "memory_summary": "dict",
+                    "oracle_telemetry": "dict",
+                    "schema": "str",
+                    "state_digest": "str",
+                },
+                "guaranteed_invariants": [],
                 "properties": {
                     "schema": {"type": "string"},
                     "coarse_reports": {"type": "array"},
@@ -446,6 +480,8 @@ def build_shared_memory_envelopes(
                 "status": "verified",
                 "passed": True,
                 "failed_count": 0,
+                "protocol": "Multi-Modal Lazy Active Observation + Ephemeral Disposal + Drift Refusal",
+                "suite": "tests/test_shared_structural_memory.py",
                 "test_suite": "tests/test_shared_structural_memory.py",
                 "properties_verified": [
                     "five_modality_geometry_preservation",
@@ -472,6 +508,9 @@ def build_shared_memory_envelopes(
                 "package_version": "0.0.19",
             },
             "provenance": {
+                "author": "Kier73",
+                "created_at": "2026-12-23T16:11:48Z",
+                "producer": "Structural-Vision",
                 "publisher": "Structural-Vision-main",
                 "source_repository": "Structural-Vision-main",
                 "milestone": "Milestone 3 & Advancement 4: Shared Structural Memory Substrate",
@@ -511,8 +550,20 @@ def build_shared_memory_envelopes(
                 ],
             },
             "input_contract": {
+                "schema": "vl.contract.v1",
+                "media_type": "application/json",
                 "type": "object",
                 "required": ["source_uri", "modality", "data"],
+                "required_fields": ["source_uri", "modality", "data"],
+                "field_types": {
+                    "budget": "int",
+                    "data": "any",
+                    "discard_ephemeral": "bool",
+                    "modality": "str",
+                    "revision": "str",
+                    "source_uri": "str",
+                },
+                "required_invariants": [],
                 "properties": {
                     "source_uri": {"type": "string", "min_length": 1},
                     "modality": {
@@ -526,6 +577,8 @@ def build_shared_memory_envelopes(
                 },
             },
             "output_contract": {
+                "schema": "vl.contract.v1",
+                "media_type": "application/json",
                 "type": "object",
                 "required": [
                     "schema",
@@ -538,6 +591,29 @@ def build_shared_memory_envelopes(
                     "abstractions",
                     "state_digest",
                 ],
+                "provided_fields": [
+                    "schema",
+                    "source_uri",
+                    "modality",
+                    "coarse",
+                    "active_step",
+                    "disposal",
+                    "oracle_telemetry",
+                    "abstractions",
+                    "state_digest",
+                ],
+                "field_types": {
+                    "abstractions": "dict",
+                    "active_step": "dict",
+                    "coarse": "dict",
+                    "disposal": "any",
+                    "modality": "str",
+                    "oracle_telemetry": "dict",
+                    "schema": "str",
+                    "source_uri": "str",
+                    "state_digest": "str",
+                },
+                "guaranteed_invariants": [],
                 "properties": {
                     "schema": {"type": "string"},
                     "source_uri": {"type": "string"},
@@ -595,6 +671,8 @@ def build_shared_memory_envelopes(
                 "status": "verified",
                 "passed": True,
                 "failed_count": 0,
+                "protocol": "Multi-Modal Lazy Active Observation + Ephemeral Disposal + Drift Refusal",
+                "suite": "tests/test_shared_structural_memory.py",
                 "test_suite": "tests/test_shared_structural_memory.py",
                 "properties_verified": [
                     "coarse_to_fine_selective_acquisition",
@@ -619,6 +697,9 @@ def build_shared_memory_envelopes(
                 "package_version": "0.0.19",
             },
             "provenance": {
+                "author": "Kier73",
+                "created_at": "2026-12-23T16:11:48Z",
+                "producer": "Structural-Vision",
                 "publisher": "Structural-Vision-main",
                 "source_repository": "Structural-Vision-main",
                 "milestone": "Milestone 3 & Advancement 4: Multi-Modal Active Observation",
